@@ -1,0 +1,2289 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><meta name='viewport' content='width=device-width, initial-scale=1'/><meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WHITE COAT WARRIORS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* All CSS styles remain the same as in the original file */
+        :root {
+            --primary-blue: #1a56db;
+            --secondary-blue: #0ea5e9;
+            --dark-blue: #1e3a8a;
+            --light-blue: #dbeafe;
+            --accent-green: #10b981;
+            --accent-orange: #f59e0b;
+            --accent-red: #ef4444;
+            --accent-purple: #8b5cf6;
+            --accent-pink: #ec4899;
+            --accent-teal: #14b8a6;
+            --accent-yellow: #fbbf24;
+            --accent-amber: #f59e0b;
+            --vibrant-blue: #3b82f6;
+            --vibrant-green: #22c55e;
+            --vibrant-purple: #a855f7;
+            --vibrant-pink: #e879f9;
+            --gradient-blue: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            --gradient-green: linear-gradient(135deg, var(--accent-green), #34d399);
+            --gradient-orange: linear-gradient(135deg, var(--accent-orange), #f97316);
+            --gradient-red: linear-gradient(135deg, var(--accent-red), #f87171);
+            --gradient-purple: linear-gradient(135deg, var(--accent-purple), #a78bfa);
+            --gradient-pink: linear-gradient(135deg, var(--accent-pink), #f472b6);
+            --gradient-teal: linear-gradient(135deg, var(--accent-teal), #2dd4bf);
+            --gradient-yellow: linear-gradient(135deg, var(--accent-yellow), #f59e0b);
+            --gradient-vibrant: linear-gradient(135deg, #4f46e5, #7c3aed, #ec4899);
+            --shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 2px 5px rgba(0, 0, 0, 0.08);
+            --shadow-xl: 0 5px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 6px;
+            color: #1e3a8a;
+            font-size: 8.25px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 9px;
+        }
+
+        .logo h1 {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--dark-blue);
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.08);
+            margin-bottom: 1.5px;
+            background: var(--gradient-vibrant);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo p {
+            color: var(--primary-blue);
+            font-weight: 600;
+            font-size: 0.525rem;
+        }
+
+        .page {
+            background: white;
+            border-radius: 9px;
+            padding: 9px;
+            box-shadow: var(--shadow-xl);
+            width: 100%;
+            display: none;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: linear-gradient(to bottom right, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.7));
+            backdrop-filter: blur(10px);
+        }
+
+        .active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .promo-banner {
+            background: var(--gradient-vibrant);
+            color: white;
+            padding: 11.25px;
+            border-radius: 7.5px;
+            margin-bottom: 11.25px;
+            text-align: center;
+            font-size: 0.45rem;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .promo-banner::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 100%);
+            z-index: 1;
+        }
+
+        .promo-banner h2 {
+            font-size: 0.675rem;
+            margin-bottom: 6px;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 2;
+        }
+
+        .promo-banner p {
+            line-height: 1.4;
+            text-align: justify;
+            position: relative;
+            z-index: 2;
+        }
+
+        .form-group {
+            margin-bottom: 6px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 1.5px;
+            font-weight: 600;
+            color: var(--dark-blue);
+            font-size: 0.525rem;
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            padding: 4.5px 6.75px;
+            border: 1.5px solid var(--light-blue);
+            border-radius: 3.75px;
+            font-size: 0.525rem;
+            background: #f8fafc;
+            transition: all 0.2s;
+        }
+
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 2px rgba(26, 86, 219, 0.15);
+        }
+
+        .input-container {
+            position: relative;
+        }
+
+        .password-container .form-input {
+            padding-right: 22.5px;
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 7.5px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary-blue);
+            font-size: 0.525rem;
+            cursor: pointer;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4.5px 7.5px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.525rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            gap: 3px;
+            width: 100%;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: var(--gradient-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(26, 86, 219, 0.2);
+        }
+
+        .btn-contact {
+            background: var(--gradient-green);
+            color: white;
+        }
+
+        .btn-contact:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(16, 185, 129, 0.2);
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: white;
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(37, 211, 102, 0.2);
+        }
+
+        .btn-purple {
+            background: var(--gradient-purple);
+            color: white;
+        }
+
+        .btn-purple:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(139, 92, 246, 0.2);
+        }
+
+        .btn-red {
+            background: var(--gradient-red);
+            color: white;
+        }
+
+        .btn-red:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(239, 68, 68, 0.2);
+        }
+
+        .btn-orange {
+            background: var(--gradient-orange);
+            color: white;
+        }
+
+        .btn-orange:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(245, 158, 11, 0.2);
+        }
+
+        .error-box {
+            background: #fee2e2;
+            color: var(--accent-red);
+            padding: 3.75px 5.25px;
+            border-radius: 2.25px;
+            margin-top: 4.5px;
+            display: none;
+            font-weight: 600;
+            font-size: 0.525rem;
+            border-left: 2.25px solid var(--accent-red);
+        }
+
+        .success-box {
+            background: #d1fae5;
+            color: var(--accent-green);
+            padding: 3.75px 5.25px;
+            border-radius: 2.25px;
+            margin-top: 4.5px;
+            display: none;
+            font-weight: 600;
+            font-size: 0.525rem;
+            border-left: 2.25px solid var(--accent-green);
+        }
+
+        .notification-box {
+            background: #fef3c7;
+            color: #d97706;
+            padding: 7.5px;
+            border-radius: 4.5px;
+            margin-top: 7.5px;
+            font-weight: 600;
+            font-size: 0.525rem;
+            text-align: center;
+            border-left: 3px solid #f59e0b;
+        }
+
+        .quiz-notification {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            background: white;
+            padding: 11.25px;
+            border-radius: 7.5px;
+            box-shadow: var(--shadow-xl);
+            z-index: 1000;
+            display: none;
+            max-width: 225px;
+            border-left: 3.75px solid var(--accent-green);
+            animation: slideInRight 0.3s ease;
+            transform: translateX(100%);
+        }
+
+        .quiz-notification.show {
+            display: block;
+            transform: translateX(0);
+        }
+
+        .quiz-notification.warning {
+            border-left-color: var(--accent-orange);
+        }
+
+        .quiz-notification.error {
+            border-left-color: var(--accent-red);
+        }
+
+        .quiz-notification-content {
+            display: flex;
+            flex-direction: column;
+            gap: 7.5px;
+        }
+
+        .quiz-notification-title {
+            font-weight: 700;
+            font-size: 0.6rem;
+            color: var(--dark-blue);
+        }
+
+        .quiz-notification-message {
+            font-size: 0.525rem;
+            color: #4b5563;
+        }
+
+        .quiz-notification-actions {
+            display: flex;
+            gap: 6px;
+            justify-content: flex-end;
+        }
+
+        .quiz-notification-btn {
+            padding: 3px 6px;
+            border-radius: 3px;
+            font-size: 0.4875rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+        }
+
+        .quiz-notification-btn.primary {
+            background: var(--gradient-blue);
+            color: white;
+        }
+
+        .quiz-notification-btn.secondary {
+            background: #f3f4f6;
+            color: #4b5563;
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+
+        .main-page-buttons {
+            display: grid;
+            gap: 6px;
+            margin-top: 9px;
+        }
+
+        .quiz-access-section {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            margin-top: 9px;
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 6px;
+            padding-bottom: 4.5px;
+            border-bottom: 1.5px solid var(--light-blue);
+        }
+
+        .quiz-title-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2.25px;
+            width: 80%;
+        }
+
+        .quiz-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+            font-size: 0.525rem;
+            color: var(--dark-blue);
+            font-weight: 600;
+        }
+
+        .timer-container {
+            display: flex;
+            gap: 4.5px;
+            justify-content: flex-end;
+            width: 100%;
+        }
+
+        .timer, .question-timer {
+            background: var(--gradient-blue);
+            color: white;
+            padding: 2.25px 4.5px;
+            border-radius: 7.5px;
+            font-weight: 700;
+            font-size: 0.525rem;
+            box-shadow: var(--shadow);
+            white-space: nowrap;
+        }
+
+        .timer.total-timer {
+            background: var(--gradient-orange);
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 4.5px;
+            background: #e5e7eb;
+            border-radius: 2.25px;
+            overflow: hidden;
+            margin-bottom: 6px;
+            box-shadow: var(--shadow);
+        }
+
+        .progress-bar {
+            height: 100%;
+            border-radius: 2.25px;
+            transition: width 0.4s ease;
+            background: var(--gradient-vibrant);
+        }
+
+        .question-nav {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(10.5px, 1fr));
+            gap: 2.25px;
+            margin-bottom: 6px;
+        }
+
+        .question-nav-item {
+            width: 10.5px;
+            height: 10.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 2.25px;
+            font-weight: 700;
+            font-size: 0.375rem;
+            cursor: pointer;
+            background: white;
+            border: 1.5px solid var(--light-blue);
+            transition: all 0.2s;
+        }
+
+        .question-nav-item.current {
+            background: var(--gradient-vibrant);
+            color: white;
+            border-color: var(--primary-blue);
+            transform: scale(1.1);
+        }
+
+        .question-nav-item.solved {
+            background: var(--gradient-green);
+            color: white;
+            border-color: var(--accent-green);
+        }
+
+        .question-nav-item.visited {
+            background: var(--gradient-orange);
+            color: white;
+            border-color: var(--accent-orange);
+        }
+
+        .question-container {
+            margin-bottom: 6px;
+        }
+
+        .question-text {
+            font-size: 0.5625rem;
+            font-weight: 700;
+            margin-bottom: 4.5px;
+            color: var(--dark-blue);
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3px;
+            margin-bottom: 6px;
+        }
+
+        .option {
+            padding: 3.75px 6px;
+            border: 1.5px solid var(--light-blue);
+            border-radius: 3.75px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+            background: #f8fafc;
+            font-size: 0.525rem;
+            position: relative;
+        }
+
+        .option:hover {
+            border-color: var(--primary-blue);
+            background: #e0f2fe;
+            transform: translateY(-1px);
+        }
+
+        .option.selected {
+            border-color: var(--primary-blue);
+            background: #dbeafe;
+        }
+
+        .option.correct {
+            border-color: var(--accent-green);
+            background: #d1fae5;
+        }
+
+        .option.incorrect {
+            border-color: var(--accent-red);
+            background: #fee2e2;
+        }
+
+        .option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .reasoning {
+            background: #f8fafc;
+            border-radius: 3.75px;
+            padding: 6px;
+            margin-top: 6px;
+            display: none;
+            border-left: 2.25px solid var(--primary-blue);
+            font-size: 0.525rem;
+        }
+
+        .reasoning-title {
+            font-weight: 700;
+            margin-bottom: 3px;
+            color: var(--dark-blue);
+            font-size: 0.5625rem;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            margin-top: 9px;
+        }
+
+        .nav-btn {
+            padding: 3.75px 5.25px;
+            border-radius: 3.75px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            font-size: 0.525rem;
+            display: flex;
+            align-items: center;
+            gap: 2.25px;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .btn-back {
+            background: linear-gradient(135deg, #3b82f6, #60a5fa);
+            color: white;
+        }
+
+        .btn-next {
+            background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+            color: white;
+        }
+
+        .btn-reasoning {
+            background: var(--gradient-purple);
+            color: white;
+        }
+
+        .btn-reasoning.disabled {
+            background: #dc3545;
+            color: white;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .btn-reasoning.disabled:hover {
+            background: #dc3545;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-submit {
+            background: var(--gradient-green);
+            color: white;
+        }
+
+        .results-header-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 3.75px;
+            margin-bottom: 9px;
+        }
+
+        .results-header-buttons .btn {
+            padding: 3px 4.5px;
+            font-size: 0.4875rem;
+            width: 100%;
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, #f8fafc, #e0f2fe);
+            border-radius: 6px;
+            padding: 9px;
+            text-align: center;
+            margin-bottom: 9px;
+            box-shadow: var(--shadow);
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .result-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-vibrant);
+        }
+
+        .result-card h2 {
+            font-size: 0.675rem;
+            margin-bottom: 6px;
+            color: var(--dark-blue);
+        }
+
+        .result-card table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.525rem;
+            margin-top: 6px;
+            box-shadow: var(--shadow);
+        }
+
+        .result-card th, .result-card td {
+            padding: 3.75px;
+            border: 1px solid #dbeafe;
+            text-align: left;
+        }
+
+        .result-card th {
+            background-color: var(--light-blue);
+            font-weight: 600;
+        }
+
+        .result-card td {
+            background-color: #f8fafc;
+        }
+
+        .result-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 4.5px;
+            margin-top: 9px;
+        }
+
+        .all-mcqs-list {
+            display: flex;
+            flex-direction: column;
+            gap: 11.25px;
+        }
+
+        .all-mcq-item {
+            padding: 7.5px;
+            border: 1px solid var(--light-blue);
+            border-radius: 6px;
+            background: #f8fafc;
+            position: relative;
+        }
+
+        .all-mcq-item .question-text {
+            color: var(--dark-blue);
+            font-size: 0.6rem;
+            font-weight: 700;
+        }
+
+        .all-mcq-options {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            margin-top: 4.5px;
+        }
+
+        .all-mcq-option {
+            font-size: 0.525rem;
+            padding: 3px 4.5px;
+            border-radius: 3px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .all-mcq-option.correct {
+            background: #d1fae5;
+            color: var(--accent-green);
+            font-weight: 600;
+            border-color: #a7f3d0;
+        }
+
+        .all-mcq-reasoning {
+            margin-top: 6px;
+            font-size: 0.525rem;
+            color: #4b5563;
+            padding: 6px;
+            background: #f8fafc;
+            border-radius: 3px;
+            border-left: 2.25px solid var(--primary-blue);
+        }
+
+        .all-mcq-reasoning strong {
+            color: var(--dark-blue);
+        }
+
+        .quick-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 9px;
+            gap: 6px;
+        }
+
+        .stat-card {
+            flex: 1;
+            background: white;
+            border-radius: 4.5px;
+            padding: 6px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border-top: 2px solid var(--primary-blue);
+        }
+
+        .stat-card.correct {
+            border-top-color: var(--accent-green);
+        }
+
+        .stat-card.incorrect {
+            border-top-color: var(--accent-red);
+        }
+
+        .stat-card.unanswered {
+            border-top-color: var(--accent-orange);
+        }
+
+        .stat-value {
+            font-size: 0.9rem;
+            font-weight: 800;
+            margin-bottom: 1.5px;
+        }
+
+        .stat-label {
+            font-size: 0.4875rem;
+            font-weight: 600;
+            color: #6b7280;
+        }
+
+        .performance-meter {
+            width: 100%;
+            height: 6px;
+            background: #e5e7eb;
+            border-radius: 3px;
+            overflow: hidden;
+            margin: 6px 0;
+        }
+
+        .performance-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.4s ease;
+            background: var(--gradient-vibrant);
+        }
+
+        @media (max-width: 768px) {
+            .quiz-header {
+                flex-direction: column;
+                gap: 4.5px;
+                align-items: flex-start;
+            }
+            
+            .navigation-buttons {
+                grid-template-columns: 1fr;
+            }
+            
+            .timer-container {
+                position: relative;
+                top: auto;
+                right: auto;
+                margin-top: 3.75px;
+                justify-content: flex-end;
+                width: 100%;
+            }
+            
+            .quiz-title-container {
+                width: 100%;
+            }
+            
+            .result-actions {
+                flex-direction: column;
+            }
+            
+            .promo-banner {
+                padding: 9px;
+            }
+            
+            .promo-banner h2 {
+                font-size: 0.6rem;
+            }
+            
+            .promo-banner p {
+                font-size: 0.4125rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="quiz-notification" id="quiz-notification">
+        <div class="quiz-notification-content">
+            <div class="quiz-notification-title" id="notification-title">Quiz Progress Found</div>
+            <div class="quiz-notification-message" id="notification-message">You have an unfinished quiz. Do you want to continue where you left off?</div>
+            <div class="quiz-notification-actions">
+                <button class="quiz-notification-btn secondary" id="notification-no">Start Fresh</button>
+                <button class="quiz-notification-btn primary" id="notification-yes">Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="logo">
+            <h1>WHITE COAT WARRIORS</h1>
+            <p>Excellence in Educational Assessment</p>
+        </div>
+
+        <div id="signin-page" class="page active">
+            <div class="promo-banner">
+                <h2><i class="fas fa-graduation-cap"></i> Unlock Your Potential with WHITE COAT WARRIORS</h2>
+                <p>Boost your preparation with WHITE COAT WARRIORS's realistic online tests, crafted by experts to mirror the actual exam's pattern and challenge. Experience instant feedback, detailed analysis, and flexible online access – your pathway to confidence and success!</p>
+            </div>
+            
+            <h2><i class="fas fa-lock"></i> Access Test</h2>
+            <p>Sign in or use your access code</p>
+            
+            <div class="main-page-buttons">
+                <button class="btn btn-primary" onclick="showQuizAccessForm()">
+                    <i class="fas fa-key"></i>
+                    <span>Sign In with Quiz Access Code</span>
+                </button>
+                <button class="btn btn-primary" onclick="showRegistrationPage()">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Sign Up to Get Quiz Access</span>
+                </button>
+                <button class="btn btn-purple" onclick="showDeveloperAccessForm()">
+                    <i class="fas fa-code"></i>
+                    <span>Developer Access</span>
+                </button>
+            </div>
+            
+            <div id="developer-access-form" class="quiz-access-section">
+                <h3><i class="fas fa-user-secret"></i> Developer Login</h3>
+                <div class="password-container input-container">
+                    <input type="password" id="developerPassword" class="form-input" placeholder="Enter the Developer Password">
+                    <i class="fas fa-eye-slash input-icon" id="toggleDeveloperPassword"></i>
+                </div>
+                <button class="btn btn-purple" onclick="checkDeveloperPassword()">
+                    <span>Log In</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+                <div id="dev-error-box" class="error-box">
+                    <i class="fas fa-exclamation-circle"></i> Invalid developer password.
+                </div>
+            </div>
+            
+            <div id="quiz-access-form" class="quiz-access-section">
+                <h3><i class="fas fa-key"></i> Enter Quiz Access Code</h3>
+                <div class="password-container input-container">
+                    <input type="password" id="quizAccessCode" class="form-input" placeholder="Enter your 12-Digit Quiz Access Code here">
+                    <i class="fas fa-eye-slash input-icon" id="toggleQuizAccessCode"></i>
+                </div>
+                <button class="btn btn-primary" onclick="accessQuiz(document.getElementById('quizAccessCode').value)">
+                    <span>Access Quiz</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+                <div id="quiz-error-box" class="error-box">
+                    <i class="fas fa-exclamation-circle"></i> Invalid quiz access code.
+                </div>
+            </div>
+            
+        </div>
+
+        <div id="registration-page" class="page">
+            <div class="promo-banner">
+                <h2><i class="fas fa-graduation-cap"></i> Unlock Your Potential with WHITE COAT WARRIORS</h2>
+                <p>Boost your preparation with WHITE COAT WARRIORS's realistic online tests, crafted by experts to mirror the actual exam's pattern and challenge. Experience instant feedback, detailed analysis, and flexible online access – your pathway to confidence and success!</p>
+            </div>
+            
+            <h2><i class="fas fa-user-edit"></i> Student Registration</h2>
+            <p>Please provide your details to register</p>
+            
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-user"></i> Student Name</label>
+                <input type="text" id="studentName" class="form-input" placeholder="Enter your full name">
+            </div>
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-user-friends"></i> Father Name</label>
+                <input type="text" id="fatherName" class="form-input" placeholder="Enter your father's name">
+            </div>
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-envelope"></i> Email Address</label>
+                <input type="email" id="email" class="form-input" placeholder="Enter your email address">
+            </div>
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-phone"></i> Mobile Number (WhatsApp)</label>
+                <input type="tel" id="mobile" class="form-input" placeholder="+92XXXXXXXXXX">
+            </div>
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-city"></i> City / District</label>
+                <input type="text" id="city" class="form-input" placeholder="Enter your city/district">
+            </div>
+            <button class="btn btn-primary" onclick="handleRegistration()">
+                <span>Submit to Get Access to Quiz</span>
+                <i class="fas fa-arrow-right"></i>
+            </button>
+            <button class="btn btn-red" style="margin-top: 3.75px;" onclick="showPage('signin-page')">
+                <i class="fas fa-chevron-left"></i> Back to Home
+            </button>
+        </div>
+
+        <div id="quiz-page" class="page">
+            <div class="promo-banner">
+                <h2><i class="fas fa-graduation-cap"></i> Unlock Your Potential with WHITE COAT WARRIORS</h2>
+                <p>Boost your preparation with WHITE COAT WARRIORS's realistic online tests, crafted by experts to mirror the actual exam's pattern and challenge. Experience instant feedback, detailed analysis, and flexible online access – your pathway to confidence and success!</p>
+            </div>
+
+            <div class="quiz-header">
+                <div class="quiz-title-container">
+                    <h2 id="quiz-title"></h2>
+                    <div class="quiz-info">
+                        <span><i class="fas fa-book"></i> Subject: <span id="quiz-subject">English Grammar</span></span>
+                        <span><i class="fas fa-clock"></i> Per MCQ: <span id="per-mcq-time">1</span> Minute</span>
+                    </div>
+                </div>
+            </div>
+            <div class="timer-container">
+                <div class="timer" id="question-timer">60</div>
+                <div class="timer total-timer" id="timer">40:00</div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-bar" id="quiz-progress"></div>
+            </div>
+
+            <div class="question-nav" id="question-nav"></div>
+            
+            <div class="question-container">
+                <div class="question-text" id="question-text"></div>
+                <div class="options-container" id="options-container"></div>
+                <div class="reasoning" id="reasoning">
+                    <div class="reasoning-title"><i class="fas fa-lightbulb"></i> Explanation:</div>
+                    <div id="reasoning-text"></div>
+                </div>
+            </div>
+            
+            <div class="navigation-buttons">
+                <button class="nav-btn btn-back" onclick="navigateQuestion('prev')">
+                    <i class="fas fa-arrow-left"></i> Back
+                </button>
+                <button class="nav-btn btn-next" onclick="navigateQuestion('next')">
+                    Next <i class="fas fa-arrow-right"></i>
+                </button>
+                <button class="nav-btn btn-reasoning disabled" id="reasoning-btn" onclick="toggleReasoning()">
+                    <i class="fas fa-lightbulb"></i> Reasoning
+                </button>
+                <button class="nav-btn btn-submit" onclick="submitTest()">
+                    Submit <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="results-page" class="page">
+            <div class="results-header-buttons">
+                <a id="website-link" href="#" target="_blank" class="btn btn-primary"><i class="fas fa-globe"></i> Website</a>
+                <a id="whatsapp-contact-link" href="#" target="_blank" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> Whatsapp Contact</a>
+                <a id="whatsapp-community-link" href="#" target="_blank" class="btn btn-whatsapp"><i class="fas fa-users"></i> Whatsapp Community</a>
+            </div>
+            
+            <div class="quick-stats">
+                <div class="stat-card correct">
+                    <div class="stat-value" id="correct-count">0</div>
+                    <div class="stat-label">Correct</div>
+                </div>
+                <div class="stat-card incorrect">
+                    <div class="stat-value" id="incorrect-count">0</div>
+                    <div class="stat-label">Incorrect</div>
+                </div>
+                <div class="stat-card unanswered">
+                    <div class="stat-value" id="unanswered-count">0</div>
+                    <div class="stat-label">Unanswered</div>
+                </div>
+            </div>
+            
+            <div class="performance-meter">
+                <div class="performance-fill" id="performance-fill"></div>
+            </div>
+            
+            <div class="result-card">
+                <h2><i class="fas fa-user-graduate"></i> Student Information</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Field</th>
+                            <th>Detail</th>
+                        </tr>
+                    </thead>
+                    <tbody id="student-info-table"></tbody>
+                </table>
+            </div>
+
+            <div class="result-card">
+                <h2><i class="fas fa-chart-bar"></i> Test Results</h2>
+                <table>
+                    <tbody id="quiz-results-table"></tbody>
+                </table>
+            </div>
+            
+            <div class="result-actions">
+                <button class="btn btn-primary" onclick="restartTest()">
+                    <i class="fas fa-redo"></i> Retake Full Test
+                </button>
+                <button class="btn btn-primary" onclick="retakeIncorrect()">
+                    <i class="fas fa-bolt"></i> Retake Incorrect Questions
+                </button>
+                <button class="btn btn-primary" onclick="viewAllMcqs()">
+                    <i class="fas fa-clipboard-list"></i> View All MCQs
+                </button>
+            </div>
+        </div>
+
+        <div id="all-mcqs-page" class="page">
+            <h2><i class="fas fa-list-alt"></i> All MCQs and Solutions</h2>
+            <div class="all-mcqs-list" id="all-mcqs-list"></div>
+            <button class="btn btn-primary" onclick="showPage('results-page')">
+                <i class="fas fa-arrow-left"></i> Back to Results
+            </button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html><script>// ***************************************************************
+// !! IMPORTANT: GOOGLE APPS SCRIPT URL FOR DATA LOGGING !!
+const SHEET_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwuJD-NddcLbcaap_utAGs0yXcuVjaDFOUZn9SC1Cjs9h9jLrtGAiaiHDPq7e7H3tkZOg/exec';
+// ***************************************************************
+
+// Quiz Data
+const quizData_WCW_CHE_001 = [
+    {
+        question: "The primary cohesive force operating within a molten electrolyte would preclude the significant influence of which force type?",
+        options: [
+            "Metallic lattice interactions",
+            "Electrostatic attraction",
+            "Proton-acceptor interactions",
+            "Induced dipole forces"
+        ],
+        correctAnswer: 0,
+        reasoning: "Molten electrolytes are dominated by ionic forces (electrostatic attraction). Metallic lattice interactions (metallic forces) are characteristic of metals, and proton-acceptor interactions (hydrogen bonding) require specific highly electronegative atoms bonded to hydrogen. Induced dipole forces (Van der Waals) are generally the weakest and would be least significant compared to the dominant ionic forces. The question asks what would be precluded from *significant influence*, implying a force type that is fundamentally different and not primarily present in an electrolyte. Metallic forces are for metals. This is mention in Textbook theory under Cohesive Forces, stating 'Ionic forces (e.g., molten electrolytes)' and distinct types like 'Metallic forces'."
+    },
+    {
+        question: "A fluid's definite volume but indefinite shape implies molecular kinetic energy, compared to its solid state, is:",
+        options: [
+            "Significantly reduced",
+            "Marginally elevated",
+            "Substantially magnified",
+            "Approximately equivalent"
+        ],
+        correctAnswer: 1,
+        reasoning: "The description 'definite volume but no definite shape' refers to a liquid. According to the Kinetic Molecular Theory (KMT) postulates for liquids, molecules have kinetic energy greater than solids but less than gases. Therefore, compared to its solid state, a liquid's kinetic energy is marginally elevated. This is mention in Textbook theory in section 5.1, 'Kinetic Molecular Interpretations of Liquids'."
+    },
+    {
+        question: "Which KMT postulate directly accounts for a liquid's inherent resistance to significant compression?",
+        options: [
+            "Molecules in constant motion, sliding over each other",
+            "Stronger intermolecular forces than in gases",
+            "Negligible empty spaces between molecules",
+            "Kinetic energy greater than solids but less than gases"
+        ],
+        correctAnswer: 2,
+        reasoning: "The KMT postulate states, 'Molecules are close together with negligible empty spaces, leading to a definite volume and difficulty in compression.' This is mention in Textbook theory in section 5.1, 'Kinetic Molecular Interpretations of Liquids'."
+    },
+    {
+        question: "The relatively sluggish diffusion rate observed in liquids, compared to gases, is primarily attributable to which characteristic?",
+        options: [
+            "Weaker intermolecular forces allowing slower movement",
+            "Greater empty space between liquid molecules",
+            "Restricted molecular movement due to stronger IMFs and small empty spaces",
+            "Higher kinetic energy leading to less frequent collisions"
+        ],
+        correctAnswer: 2,
+        reasoning: "The document states that diffusion in liquids is slow 'due to strong IMFs and small empty spaces'. These factors restrict the free movement of molecules. This is mention in Textbook theory in section 5.1.1, 'Simple Properties of Liquids (i. Diffusion)'."
+    },
+    {
+        question: "The energetic demand to transition a substance like water from liquid to gas state, relative to its intra-molecular bond dissociation, approximates what ratio?",
+        options: [
+            "Exceeds it significantly",
+            "Is approximately equivalent",
+            "Is roughly 1/23rd of it",
+            "Falls below 1/50th of it"
+        ],
+        correctAnswer: 3,
+        reasoning: "The document provides an example for water: '40.7 kJ/mol to vaporize water (break H-bonds) vs. 930 kJ/mol to break O-H covalent bonds.' Dividing 40.7 by 930 gives approximately 1/22.8, which is roughly 1/23rd. This ratio signifies that the energy to break intermolecular forces (vaporization) is much less than to break intramolecular forces (bond dissociation). This is mention in Textbook theory in section 'Molecular Forces (Strength Comparison)'."
+    },
+    {
+        question: "Which factor, if increased, would paradoxically lead to a decreased rate of evaporation from an open liquid container?",
+        options: [
+            "Temperature of the liquid",
+            "Surface area exposed to the atmosphere",
+            "Strength of intermolecular forces within the liquid",
+            "Average kinetic energy of surface molecules"
+        ],
+        correctAnswer: 0,
+        reasoning: "The factors affecting the rate of evaporation are surface area, temperature, and strength of intermolecular forces. An increase in surface area or temperature increases the rate. An increase in the strength of intermolecular forces decreases the rate because more energy is required for molecules to escape. Higher average kinetic energy of molecules (related to temperature) increases evaporation. Therefore, increased strength of intermolecular forces would decrease the rate. This is mention in Textbook theory in section 'Evaporation (Factors Affecting Rate)'."
+    },
+    {
+        question: "In a closed system, the constant pressure above a liquid at equilibrium is maintained because:",
+        options: [
+            "The net number of molecules in the vapor phase continuously increases",
+            "Molecules cease movement once equilibrium is established",
+            "The rate of condensation of vapor molecules equals the rate of liquid evaporation",
+            "All liquid molecules eventually transition to the vapor state"
+        ],
+        correctAnswer: 2,
+        reasoning: "The definition of vapor pressure in a closed container describes a dynamic equilibrium where 'rate of evaporation becomes equal to the rate of condensation'. This is mention in Textbook theory in section 'Vapour Pressure (+2)'."
+    },
+    {
+        question: "The temperature at which a liquid's intrinsic vapor pressure reaches parity with the prevailing external atmospheric pressure is defined as its:",
+        options: [
+            "Evaporation threshold",
+            "Condensation point",
+            "Boiling point",
+            "Freezing point onset"
+        ],
+        correctAnswer: 2,
+        reasoning: "The boiling point is defined as 'The temperature at which the internal (vapor) pressure of a liquid equals the external (atmospheric) pressure.' This is mention in Textbook theory in section 'Boiling Point (+3)'."
+    },
+    {
+        question: "Employing a pressure cooker reduces food cooking time primarily by:",
+        options: [
+            "Lowering the atmospheric pressure surrounding the food",
+            "Increasing the internal pressure, thus raising the water's boiling point",
+            "Decreasing the latent heat of vaporization for water",
+            "Allowing more steam to escape, which cools the cooking environment"
+        ],
+        correctAnswer: 1,
+        reasoning: "The application of boiling point section states that a pressure cooker 'increases internal pressure. This raises the boiling point of water, allowing food to cook faster by absorbing more heat.' This is mention in Textbook theory in section 'Boiling Point (Application of Boiling Point)'."
+    },
+    {
+        question: "For hydrogen bonding to occur between molecules, a hydrogen atom must be covalently attached to an element characterized by:",
+        options: [
+            "Low electronegativity and small size",
+            "High electronegativity and multiple lone pairs",
+            "Moderate electronegativity and large atomic radius",
+            "Specific elements from Group V, VI, or VII with high electronegativity"
+        ],
+        correctAnswer: 3,
+        reasoning: "Hydrogen bonding 'Occurs when hydrogen is covalently bonded to a highly electronegative atom (Fluorine, Oxygen, or Nitrogen).' F, O, N are specific elements from Groups V, VI, or VII. This is mention in Textbook theory in section 'Hydrogen Bonding (Conditions)'."
+    },
+    {
+        question: "The partially positive character of a hydrogen atom participating in a hydrogen bond arises from:",
+        options: [
+            "Its temporary gain of an electron from an adjacent molecule",
+            "The unequal sharing of electrons with a highly electronegative bonded atom",
+            "Its intrinsic lone pair repulsion leading to charge separation",
+            "Its complete donation of an electron to another molecule"
+        ],
+        correctAnswer: 1,
+        reasoning: "The mechanism of hydrogen bonding states: 'The electronegative atom pulls electrons from hydrogen, leaving it with a partial positive charge.' This pulling effect implies unequal sharing. This is mention in Textbook theory in section 'Hydrogen Bonding (Mechanism)'."
+    },
+    {
+        question: "The exceptionally high boiling point of water, compared to hydrides like H₂S or H₂Se, serves as a direct proof for the existence of:",
+        options: [
+            "Strong metallic bonding",
+            "Significant London dispersion forces",
+            "The presence of hydrogen bonding",
+            "Weak dipole-dipole interactions"
+        ],
+        correctAnswer: 2,
+        reasoning: "The document identifies 'Anomalously high boiling points of the first hydrides of Groups V, VI, and VII elements (e.g., H₂O, HF, NH₃)' as 'Proof' of hydrogen bonding. This is mention in Textbook theory in section 'Hydrogen Bonding (Proof)'."
+    },
+    {
+        question: "The strength of a single hydrogen bond is best quantitatively described as being:",
+        options: [
+            "Equivalent to a typical covalent bond",
+            "Stronger than an ionic bond",
+            "Approximately 5% the strength of a single covalent bond",
+            "Weaker than typical Van der Waals forces"
+        ],
+        correctAnswer: 2,
+        reasoning: "The document states that hydrogen bond strength is 'About 5% as strong as a single covalent bond'. This is mention in Textbook theory in section 'Hydrogen Bonding (Strength)'."
+    },
+    {
+        question: "The relatively weaker acidic nature of hydrogen fluoride (HF) compared to other hydrogen halides like HCl, HBr, and HI, is primarily attributed to:",
+        options: [
+            "The greater atomic size of fluorine compared to other halogens",
+            "Higher bond dissociation energy of the H-F covalent bond",
+            "Entrapment of the hydrogen atom by strong intermolecular hydrogen bonding",
+            "The lower electronegativity of fluorine hindering proton release"
+        ],
+        correctAnswer: 2,
+        reasoning: "One application of hydrogen bonding is explained as: 'H-F is a weaker acid than HCl, HBr, and HI because the hydrogen atom is \"entrapped\" by hydrogen bonding between two highly electronegative fluorine atoms.' This is mention in Textbook theory in section 'Application of Hydrogen Bonding (i. Strength of Acids)'."
+    },
+    {
+        question: "An organic substance of moderate molecular weight exhibiting high solubility in water most likely possesses the capacity to:",
+        options: [
+            "Form strong ionic bonds with water molecules",
+            "Induce permanent dipoles in nearby water molecules",
+            "Participate in hydrogen bonding interactions with water",
+            "Dissociate extensively into ions when in water"
+        ],
+        correctAnswer: 2,
+        reasoning: "The document states: 'Organic substances capable of forming hydrogen bonds with water are soluble in water (e.g., ethyl alcohol).' This is mention in Textbook theory in section 'Application of Hydrogen Bonding (ii. Solubility)'."
+    },
+    {
+        question: "The phenomenon of ice floating on liquid water is a direct consequence of hydrogen bonding leading to:",
+        options: [
+            "An increase in the kinetic energy of water molecules at 0°C",
+            "A more compact, ordered arrangement of water molecules in ice",
+            "The formation of an open, less dense structure in solid ice",
+            "The temporary breaking of covalent bonds within water molecules"
+        ],
+        correctAnswer: 2,
+        reasoning: "The document explains: 'Below 4°C, water molecules arrange into a more regular, open structure with permanent H-bonds, creating empty spaces. This leads to increased volume and decreased density of ice, causing ice to float on water.' This is mention in Textbook theory in section 'Application of Hydrogen Bonding (v. Structure of Ice)'."
+    },
+    {
+        question: "Water's peculiar contraction upon cooling from 10°C to 4°C, followed by expansion from 4°C to 0°C, is an anomalous characteristic fundamentally linked to its:",
+        options: [
+            "Predominant ionic character",
+            "Absence of significant intermolecular forces",
+            "Dynamic and temperature-sensitive hydrogen bonding network",
+            "Unusually high molecular mass"
+        ],
+        correctAnswer: 2,
+        reasoning: "The document describes water's 'Anomalous Behaviour' including the contraction and subsequent expansion. This behavior is a direct consequence of hydrogen bonding dictating the arrangement of water molecules at different temperatures. This is mention in Textbook theory in section 'Anomalous Behaviour of Water (+vi)'."
+    },
+    {
+        question: "The KMT posits that a liquid's molecular kinetic energy and intermolecular forces, when directly compared to those of a gas at an identical temperature, exhibit which relational pattern?",
+        options: [
+            "Both are comparatively attenuated",
+            "Kinetic energy is diminished while forces are intensified",
+            "Both are comparatively augmented",
+            "Kinetic energy is intensified while forces are diminished"
+        ],
+        correctAnswer: 1,
+        reasoning: "According to KMT postulates for liquids, liquid molecules have KE greater than solids but less than gases. Intermolecular forces are stronger than in gases but weaker than in solids. Therefore, compared to a gas, a liquid has diminished kinetic energy (KE liquid < KE gas) and intensified intermolecular forces (IMF liquid > IMF gas). This is mention in Textbook theory in section 5.1, 'Kinetic Molecular Interpretations of Liquids'."
+    },
+    {
+        question: "The description of liquid molecules as 'closely packed but disordered' directly accounts for their ability to:",
+        options: [
+            "Maintain a rigid, definite shape",
+            "Offer significant resistance to external pressure",
+            "Flow and readily assume the shape of their container",
+            "Diffuses instantaneously without external energy input"
+        ],
+        correctAnswer: 2,
+        reasoning: "The document states that liquid molecules are 'Closely packed but disordered molecules, capable of sliding past each other,' which 'accounts for liquids having no definite shape, their ability to flow, be poured, and assume the container's shape.' This is mention in Textbook theory in section 'Molecular Arrangement (Figure 5.1)' and 'Kinetic Molecular Interpretations of Liquids (Postulate 4)'."
+    },
+    {
+        question: "When heating a liquid in a container, the observed initial drop in liquid level before its volume appears to increase is due to:",
+        options: [
+            "Momentary contraction of the liquid molecules themselves",
+            "Rapid onset of surface evaporation reducing liquid volume",
+            "The container expanding prior to the liquid's significant expansion",
+            "Formation of a dense vapor layer above the liquid surface"
+        ],
+        correctAnswer: 2,
+        reasoning: "The document defines 'Apparent Expansion' as 'The observed increase in liquid volume when heated in a container, considering the initial drop in liquid level due to container expansion.' This is mention in Textbook theory in section 5.1.1, 'Simple Properties of Liquids (iii. Expansion)'."
+    },
+    {
+        question: "The significant energy disparity between chemically altering a molecule and changing its physical state is fundamentally due to:",
+        options: [
+            "Physical changes involving intramolecular forces, unlike chemical changes",
+            "Intramolecular forces being substantially weaker than intermolecular forces",
+            "Intermolecular forces governing physical changes, while intramolecular forces dictate molecular structure",
+            "Chemical alterations relying solely on kinetic energy changes"
+        ],
+        correctAnswer: 2,
+        reasoning: "The document explains: 'IMFs are much weaker than intra-molecular forces. Energy to evaporate a liquid (break IMFs) is much less than energy to break bonds within molecules (intra-molecular).' This highlights the distinct roles and strengths of these forces in physical vs. chemical changes. This is mention in Textbook theory in section 'Molecular Forces (Strength Comparison)'."
+    },
+    {
+        question: "A liquid demonstrating a notably higher vapor pressure than another at an identical temperature conceptually indicates:",
+        options: [
+            "An augmented resistance to reaching its boiling point",
+            "A relatively weaker network of intermolecular attractions",
+            "An increased activation energy for vaporization",
+            "A diminished propensity for molecular escape from its surface"
+        ],
+        correctAnswer: 1,
+        reasoning: "Higher vapor pressure means that more molecules are escaping into the gas phase, which implies weaker intermolecular forces. Liquids with weaker intermolecular forces have lower boiling points. Therefore, a higher vapor pressure indicates a weaker network of intermolecular attractions. This is mention in Textbook theory in sections 'Vapour Pressure' and 'Boiling Point (Tidbit: Liquids with stronger intermolecular forces have higher boiling points)', requiring logical connection."
+    },
+    {
+        question: "What remains constant during the entire process of a pure liquid boiling under a consistent external pressure?",
+        options: [
+            "The average kinetic energy of all molecules in the system",
+            "The total internal energy of the substance",
+            "The energy input required to sustain the phase change",
+            "The temperature of the liquid"
+        ],
+        correctAnswer: 3,
+        reasoning: "The document states: 'The boiling temperature of a pure liquid remains constant as long as external pressure is constant. Further heating at boiling point does not increase temperature but rather provides energy to break IMFs.' This is mention in Textbook theory in section 'Boiling Point (Characteristics)'."
+    },
+    {
+        question: "The necessity for longer cooking durations at high altitudes is primarily due to:",
+        options: [
+            "Reduced air density inhibiting efficient heat transfer",
+            "Water boiling at a lower temperature because of decreased atmospheric pressure",
+            "The increased latent heat of vaporization of water at lower pressures",
+            "Food materials absorbing heat more slowly in rarefied air"
+        ],
+        correctAnswer: 1,
+        reasoning: "The document explains: 'At high altitudes, lower atmospheric pressure causes water to boil at lower temperatures, increasing cooking time.' This is mention in Textbook theory in section 'Boiling Point (Application of Boiling Point)'."
+    },
+    {
+        question: "The specific arrangements of molecules influenced by hydrogen bonding, such as in biological structures, are often attributed to its:",
+        options: [
+            "Non-specific energy transfer capabilities",
+            "Isotropic distribution around the central atom",
+            "Inherently directional nature",
+            "Absence of lone pair involvement in the interaction"
+        ],
+        correctAnswer: 2,
+        reasoning: "The 'Tidbit' under Hydrogen Bonding properties states: 'It is directional and leads to the formation of long chains and networks of molecules.' This directionality is key to specific structural arrangements. This is mention in Textbook theory in section 'Hydrogen Bonding (Tidbit)'."
+    },
+    {
+        question: "The spiral helix structures characteristic of proteins in hair and muscle fibers owe their stability predominantly to which specific intermolecular interaction?",
+        options: [
+            "Strong covalent peptide bonds within the chain",
+            "Ionic salt bridge formations between amino acid residues",
+            "Extensive hydrogen bonding networks",
+            "Transient London dispersion forces"
+        ],
+        correctAnswer: 2,
+        reasoning: "Under applications, the document states hydrogen bonding 'Stabilizes the structures of large protein molecules (e.g., spiral helix of fibers, hair, muscle proteins).' This is mention in Textbook theory in section 'Application of Hydrogen Bonding (iii. In Biological Compounds)'."
+    },
+    {
+        question: "Which specific type of intermolecular force forms the 'steps' that connect the two strands of the double-helix ladder structure in DNA?",
+        options: [
+            "Phosphodiester linkages along the backbone",
+            "Glycosidic bonds between sugars and bases",
+            "Hydrogen bonds between complementary base pairs",
+            "Covalent bonds forming base pairs"
+        ],
+        correctAnswer: 2,
+        reasoning: "The document explicitly states that hydrogen bonding 'Forms the \"steps\" of the double-helix ladder structure of DNA.' This is mention in Textbook theory in section 'Application of Hydrogen Bonding (iv. DNA in Cells)'."
+    },
+    {
+        question: "At what specific temperature does liquid water achieve its maximum density?",
+        options: [
+            "0°C",
+            "100°C",
+            "-4°C",
+            "4°C"
+        ],
+        correctAnswer: 3,
+        reasoning: "The document states: 'Water has its maximum density (1.000 g/cm³) at 4°C.' This is mention in Textbook theory in section 'Anomalous Behaviour of Water (+vi)'."
+    },
+    {
+        question: "The comparative density of ice at 0°C relative to liquid water at the same temperature explains which readily observable natural phenomenon?",
+        options: [
+            "The rapid melting of ice on warmer surfaces",
+            "Ice appearing as a transparent solid",
+            "The ability of ice to float on water",
+            "The unique crystalline structure of snowflakes"
+        ],
+        correctAnswer: 2,
+        reasoning: "The document states: 'Ice at 0°C has a density of 0.917 g/cm³, making it less dense than liquid water, which causes ice to float.' This is mention in Textbook theory in section 'Anomalous Behaviour of Water (+vi)'."
+    },
+    {
+        question: "The kinetic molecular theory explains that liquid molecules experience minimal collisions compared to gases primarily due to:",
+        options: [
+            "Their higher average kinetic energy",
+            "The absence of empty spaces between them",
+            "Stronger intermolecular forces restricting free movement",
+            "Their constant ability to slide over each other"
+        ],
+        correctAnswer: 2,
+        reasoning: "The KMT section notes: 'Reinforces that random motion is less free due to strong IMFs, resulting in minimum collisions compared to gases.' This is mention in Textbook theory in section 5.1.1, 'Simple Properties of Liquids (v. Kinetic Energy Based on KMT)'."
+    },
+    {
+        question: "The shared characteristic of liquids and gases to conform to the contours of their container classifies them both as:",
+        options: [
+            "Highly viscous substances",
+            "Significantly compressible media",
+            "Fluids",
+            "Amorphous solids"
+        ],
+        correctAnswer: 2,
+        reasoning: "The introduction states: 'Like gases, liquids are fluids, offer no resistance to deformation, and adopt the shape of their container.' This is mention in Textbook theory in section 'Introduction to Liquids (Fluid Nature)'."
+    },
+    {
+        question: "In many real-world liquid substances, the overall cohesive forces determining their macroscopic properties often arise from:",
+        options: [
+            "Exclusively ionic interactions",
+            "Solely metallic bonds",
+            "Only hydrogen bonding associations",
+            "The combined interplay of multiple types of forces"
+        ],
+        correctAnswer: 3,
+        reasoning: "The document notes under cohesive forces: 'Often, more than one type of force operates.' This is mention in Textbook theory in section 'Introduction to Liquids (Cohesive Forces)'."
+    },
+    {
+        question: "Generally, an increase in a substance's temperature correlates with:",
+        options: [
+            "A decrease in molecular motion and an increase in intermolecular interactions",
+            "An increase in molecular motion and a decrease in intermolecular interactions",
+            "A decrease in both molecular motion and intermolecular interactions",
+            "An increase in both molecular motion and intermolecular interactions"
+        ],
+        correctAnswer: 1,
+        reasoning: "The document states: 'Increasing temperature generally increases molecular motion and decreases intermolecular interactions.' This is mention in Textbook theory in section 'Molecular Arrangement (Figure 5.1)'."
+    },
+    {
+        question: "The ability of liquids to flow freely and assume the precise form of their receptacle is best explained by which KMT postulate?",
+        options: [
+            "Liquid molecules possessing kinetic energy greater than solids",
+            "Intermolecular forces being stronger than those in gases",
+            "Molecules undergoing constant motion by sliding past each other",
+            "Liquids maintaining a definite and fixed volume"
+        ],
+        correctAnswer: 2,
+        reasoning: "The KMT postulates state: 'Molecules are in constant motion, sliding over each other, which accounts for liquids having no definite shape, their ability to flow, be poured, and assume the container's shape.' This is mention in Textbook theory in section 5.1, 'Kinetic Molecular Interpretations of Liquids (Postulate 4)'."
+    },
+    {
+        question: "The negligible compressibility of liquids, despite their fluidity, offers insight into their structural similarity with solids concerning:",
+        options: [
+            "The extent of molecular freedom of movement",
+            "The average kinetic energy distribution of molecules",
+            "The relative spacing between individual molecules",
+            "The dominant type of intermolecular force"
+        ],
+        correctAnswer: 2,
+        reasoning: "The document mentions: 'Similarities in density and compressibility with solids suggest some resemblance in molecular arrangement near the melting point.' Also, 'Liquids are not significantly compressible due to very little empty space between molecules.' This implies that liquids and solids both have molecules in close proximity. This is mention in Textbook theory in sections 'Introduction to Liquids (Density & Compressibility)' and 'Simple Properties of Liquids (ii. Compression)'."
+    },
+    {
+        question: "The total observed expansion in a liquid's volume when heated, which accounts for both the liquid's intrinsic volume change and that of its containing vessel, is termed its:",
+        options: [
+            "Coefficient of volume increase",
+            "Relative volumetric change",
+            "Apparent expansion",
+            "Absolute expansion"
+        ],
+        correctAnswer: 3,
+        reasoning: "The document defines 'Absolute Expansion' as 'The total expansion in liquid volume, including the expansion of the container.' This is mention in Textbook theory in section 5.1.1, 'Simple Properties of Liquids (iii. Expansion)'."
+    },
+    {
+        question: "According to the provided hierarchy of forces, which option correctly represents the decreasing order of strength?",
+        options: [
+            "Ionic bonding > OH covalent bond > Hydrogen bonding > Permanent dipole-dipole > Van der Waals forces",
+            "Covalent bonding > Ionic bonding > Hydrogen bonding > Dipole-dipole > Van der Waals forces",
+            "Hydrogen bonding > Ionic bonding > Covalent bonding > Dipole-dipole > Van der Waals forces",
+            "Van der Waals forces > Dipole-dipole > Hydrogen bonding > OH covalent bond > Ionic bonding"
+        ],
+        correctAnswer: 0,
+        reasoning: "Table 5.1 explicitly states the relative strengths: 'Ionic bonding (760 kJ/mol) > OH covalent bond (464 kJ/mol) > Hydrogen bonding (20-50 kJ/mol) > Permanent dipole-dipole (5-20 kJ/mol) > Van der Waals forces (1-20 kJ/mol).' This is mention in Textbook theory in section 'Molecular Forces (Table 5.1)'."
+    },
+    {
+        question: "The process of evaporation is characterized as a 'spontaneous change' because it:",
+        options: [
+            "Requires a specific boiling temperature to commence",
+            "Continuously generates vapor regardless of external conditions",
+            "Can occur at any temperature above the freezing point",
+            "Immediately ceases upon reaching a closed-system equilibrium"
+        ],
+        correctAnswer: 2,
+        reasoning: "The definition of evaporation states: 'The spontaneous change of a liquid into its vapours at any temperature.' This is mention in Textbook theory in section 'Evaporation (+1)'."
+    },
+    {
+        question: "In an open container, evaporation continues until all liquid is gone. In a closed container, it establishes a dynamic equilibrium. The critical factor enabling equilibrium in the closed system is:",
+        options: [
+            "The inherently lower kinetic energy of molecules in a closed system",
+            "The complete absence of external atmospheric pressure",
+            "The ability of vapor molecules to return to the liquid phase via condensation",
+            "An increased surface area for evaporation within the enclosed space"
+        ],
+        correctAnswer: 2,
+        reasoning: "The mechanism of vapor pressure describes that in a closed container, 'Vapor molecules collide with the liquid surface and condense back into liquid.' This balance leads to dynamic equilibrium. This is mention in Textbook theory in section 'Vapour Pressure (Mechanism (Closed Container))'."
+    },
+    {
+        question: "At its boiling point, a liquid's molecules possess maximum kinetic energy, yet continued heating does not raise its temperature. This added energy is primarily consumed by:",
+        options: [
+            "Increasing the translational velocity of nascent gas molecules",
+            "Breaking the intermolecular forces to facilitate the phase transition",
+            "Initiating intra-molecular bond rearrangements within the liquid",
+            "Reducing the external atmospheric pressure acting on the liquid"
+        ],
+        correctAnswer: 1,
+        reasoning: "The document states: 'At boiling point, the kinetic energy of liquid molecules is maximum. Further heating at boiling point does not increase temperature but rather provides energy to break IMFs and convert liquid to vapor (latent heat of vaporization).' This is mention in Textbook theory in section 'Boiling Point (Characteristics)'."
+    },
+    {
+        question: "The effectiveness of a pressure cooker in reducing cooking time primarily results from its capacity to:",
+        options: [
+            "Decrease the specific heat capacity of water",
+            "Increase the vapor pressure of water at temperatures below 100°C",
+            "Elevate the boiling point of water by confining increased internal pressure",
+            "Reduce the latent heat of vaporization required for water"
+        ],
+        correctAnswer: 2,
+        reasoning: "The document explains that a pressure cooker 'is a closed container that prevents vapor escape, thus increasing internal pressure. This raises the boiling point of water, allowing food to cook faster by absorbing more heat.' This is mention in Textbook theory in section 'Boiling Point (Application of Boiling Point)'."
+    },
+    {
+        question: "Why is hydrogen bonding not observed when hydrogen is covalently bonded to carbon, despite carbon having a moderate electronegativity?",
+        options: [
+            "Carbon's atomic size is too large to form effective hydrogen bonds",
+            "Carbon typically does not possess lone pairs of electrons for attraction",
+            "The electronegativity difference between carbon and hydrogen is insufficient to create a strong partial positive charge on hydrogen",
+            "Hydrogen bonds are exclusively formed with atoms in Groups I and II"
+        ],
+        correctAnswer: 2,
+        reasoning: "Hydrogen bonding requires hydrogen to be covalently bonded to a *highly* electronegative atom (F, O, N) to create a sufficient partial positive charge on hydrogen. Carbon's electronegativity, while moderate, is not high enough to achieve this condition, as explained by the mechanism: 'The electronegative atom pulls electrons from hydrogen, leaving it with a partial positive charge.' This is mention in Textbook theory in section 'Hydrogen Bonding (Conditions)' and 'Mechanism'."
+    },
+    {
+        question: "In a water molecule (H₂O), a hydrogen bond forms a link between the hydrogen of one molecule and the oxygen atom of another. In hydrogen fluoride (HF), a hydrogen atom acts as a bridge between:",
+        options: [
+            "Two hydrogen atoms of adjacent HF molecules",
+            "Its own fluorine atom and a hydrogen of another HF molecule",
+            "Its own fluorine atom and the fluorine atom of another HF molecule",
+            "The hydrogen atom of one HF molecule and the fluorine atom of another"
+        ],
+        correctAnswer: 3,
+        reasoning: "The examples section states: 'In HF: A hydrogen bond forms between the hydrogen atom of one HF molecule and the fluorine atom of another, acting as a bridge.' This is mention in Textbook theory in section 'Hydrogen Bonding (Examples)'."
+    },
+    {
+        question: "The general trend of increasing boiling points down a group for hydrides (e.g., H₂S, H₂Se) is significantly disrupted by the first hydride (H₂O). This anomalous deviation is strong evidence of:",
+        options: [
+            "A decreasing influence of London dispersion forces down the group",
+            "The dominant role of dipole-dipole interactions in H₂O",
+            "The unique and potent strength of hydrogen bonding in H₂O",
+            "The irrelevance of molecular mass to boiling point patterns"
+        ],
+        correctAnswer: 2,
+        reasoning: "The document highlights 'Anomalously high boiling points of the first hydrides of Groups V, VI, and VII elements (e.g., H₂O, HF, NH₃) compared to heavier hydrides in their groups, which are otherwise expected to follow trends based on increasing London dispersion forces.' This anomaly is attributed to hydrogen bonding. This is mention in Textbook theory in section 'Hydrogen Bonding (Proof)'."
+    },
+    {
+        question: "The adhesive action of paints and dyes, and the sticking action of glue and honey, are practical examples where which intermolecular force plays a significant role in their functional properties?",
+        options: [
+            "Metallic bonding between material surfaces",
+            "Ionic bonding with the substrate",
+            "Covalent bond formation with the applied surface",
+            "Hydrogen bonding interactions"
+        ],
+        correctAnswer: 3,
+        reasoning: "The document lists 'adhesive action of paints/dyes, sticking action of glue/honey' as 'Other Roles' of hydrogen bonding. This is mention in Textbook theory in section 'Application of Hydrogen Bonding (Other Roles)'."
+    },
+    {
+        question: "Observing a confined sample of liquid water, cooling it from 8°C down to 2°C would initially result in a volume:",
+        options: [
+            "Consistent contraction followed by expansion below 4°C",
+            "Continuous expansion throughout the temperature range",
+            "A monotonic contraction to its minimum at 0°C",
+            "An initial contraction until 4°C, then an expansion"
+        ],
+        correctAnswer: 3,
+        reasoning: "The document states: 'Water unusually contracts when cooled to 4°C, then expands when cooled further from 4°C to 0°C.' Cooling from 8°C to 4°C would cause contraction, and then from 4°C to 2°C, it would expand. This is mention in Textbook theory in section 'Anomalous Behaviour of Water (+vi)'."
+    },
+    {
+        question: "Despite both having molecules in close proximity, liquids exhibit greater expansion than solids upon heating. This suggests a more pronounced difference in their:",
+        options: [
+            "Intermolecular bond strengths, making liquids less rigid",
+            "Molecular kinetic energy response to temperature, leading to greater spacing changes",
+            "Thermal conductivity coefficients, impacting heat distribution rates",
+            "Average molecular size, influencing packing efficiency"
+        ],
+        correctAnswer: 1,
+        reasoning: "The document states: 'Liquids expand at all temperatures, and their expansion is greater than that of solids.' This greater expansion, despite close packing, implies that as temperature increases, the liquid molecules, being able to slide past each other (disordered but close), gain more freedom and increase their average separation more readily than the rigidly fixed molecules in a solid, which directly relates to their kinetic energy response. This is mention in Textbook theory in sections 'Simple Properties of Liquids (iii. Expansion)' and 'Molecular Arrangement (Figure 5.1)' (describing solid vs liquid arrangement)."
+    },
+    {
+        question: "A substance characterized by maintaining a constant quantity of matter within its boundaries, yet exhibiting variability in its external form, describes a:",
+        options: [
+            "Gaseous state",
+            "Solid state",
+            "Liquid state",
+            "Plasma state"
+        ],
+        correctAnswer: 2,
+        reasoning: "The definition of a liquid is 'A state of matter characterized by a definite volume but no definite shape.' 'Constant quantity of matter within its boundaries' corresponds to definite volume, and 'variability in its external form' corresponds to no definite shape. This is mention in Textbook theory in section 'Definition of Liquid'."
+    },
+    {
+        question: "The document mentions London dispersion forces in the context of noble gases. These forces are specifically categorized under the broader umbrella term of:",
+        options: [
+            "Ionic interactions",
+            "Covalent bonds",
+            "Van der Waals forces",
+            "Hydrogen bonds"
+        ],
+        correctAnswer: 2,
+        reasoning: "The document states: 'London dispersion forces (collectively known as Van der Waals forces).' This is mention in Textbook theory in section 'Molecular Forces (b. Intermolecular Forces (IMFs))'."
+    },
+    {
+        question: "The KMT postulate that asserts liquid molecules are closely packed with negligible empty spaces directly explains why liquids possess a:",
+        options: [
+            "High diffusion rate",
+            "Variable volume",
+            "Definite volume",
+            "Low overall density"
+        ],
+        correctAnswer: 2,
+        reasoning: "The KMT postulate states: 'Molecules are close together with negligible empty spaces, leading to a definite volume and difficulty in compression.' This is mention in Textbook theory in section 5.1, 'Kinetic Molecular Interpretations of Liquids (Postulate 3)'."
+    }
+];
+
+// Constants
+const QUIZ_ACCESS_CODE = "PreMium-A-12345";
+const DEV_ACCESS_CODE = "Dev-PDA-001";
+const ACADEMY_NAME = "WHITE COAT WORRIORS ";
+const QUIZ_SUBJECT = "Biology ";
+const WEBSITE_LINK = "https://premiumdoctoracademy.com";
+const WHATSAPP_CONTACT = "03287743851";
+const WHATSAPP_COMMUNITY = "https://whatsapp.com/channel/0029VaFCIU6EquiOlXWcNR1X";
+const TIME_PER_MCQ = 60;
+const MARK_PER_MCQ = 1;
+const NEGATIVE_MARKING = 0;
+
+// Global state variables
+let currentQuizId = 'WCW-CHE-001';
+let quizData = quizData_WCW_CHE_001;
+let currentQuestion = 0;
+let userAnswers = Array(quizData.length).fill(null);
+let timeLeft;
+let questionTimeLeft;
+let totalTimeInterval;
+let questionTimeInterval;
+let studentData = {};
+let studentAccessCode = "";
+
+// DOM elements
+const questionNavEl = document.getElementById('question-nav');
+const questionTextEl = document.getElementById('question-text');
+const optionsContainerEl = document.getElementById('options-container');
+const reasoningEl = document.getElementById('reasoning');
+const reasoningTextEl = document.getElementById('reasoning-text');
+const quizTitleEl = document.getElementById('quiz-title');
+const quizSubjectEl = document.getElementById('quiz-subject');
+const perMcqTimeEl = document.getElementById('per-mcq-time');
+const totalTimerEl = document.getElementById('timer');
+const questionTimerEl = document.getElementById('question-timer');
+const quizProgressEl = document.getElementById('quiz-progress');
+const studentInfoTable = document.getElementById('student-info-table');
+const quizResultsTable = document.getElementById('quiz-results-table');
+const allMcqsList = document.getElementById('all-mcqs-list');
+const devPasswordInput = document.getElementById('developerPassword');
+const devErrorBox = document.getElementById('dev-error-box');
+const quizAccessCodeInput = document.getElementById('quizAccessCode');
+const quizAccessErrorBox = document.getElementById('quiz-error-box');
+const toggleDevPasswordIcon = document.getElementById('toggleDeveloperPassword');
+const toggleQuizCodeIcon = document.getElementById('toggleQuizAccessCode');
+const websiteLinkEl = document.getElementById('website-link');
+const whatsappContactLinkEl = document.getElementById('whatsapp-contact-link');
+const whatsappCommunityLinkEl = document.getElementById('whatsapp-community-link');
+const reasoningBtn = document.getElementById('reasoning-btn');
+const quizNotificationEl = document.getElementById('quiz-notification');
+const notificationTitleEl = document.getElementById('notification-title');
+const notificationMessageEl = document.getElementById('notification-message');
+const notificationYesBtn = document.getElementById('notification-yes');
+const notificationNoBtn = document.getElementById('notification-no');
+const correctCountEl = document.getElementById('correct-count');
+const incorrectCountEl = document.getElementById('incorrect-count');
+const unansweredCountEl = document.getElementById('unanswered-count');
+const performanceFillEl = document.getElementById('performance-fill');
+
+
+/**
+ * @description Sends data to the Google Apps Script endpoint.
+ * @param {object} data - The payload containing type ('registration' or 'quiz_result') and data.
+ */
+function sendDataToSheet(data) {
+    if (!SHEET_SCRIPT_URL || SHEET_SCRIPT_URL.includes('YOUR_DEPLOYED_WEB_APP_URL')) {
+        console.error('SHEET_SCRIPT_URL is not configured. Data not sent to Google Sheet.');
+        return Promise.resolve({ success: false, message: 'Script URL not configured.' });
+    }
+
+    return fetch(SHEET_SCRIPT_URL, {
+        method: 'POST',
+        // 'no-cors' is necessary for Apps Script to accept cross-origin POST requests from a web page
+        mode: 'no-cors',
+        cache: 'no-cache',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data)
+    })
+    .then(response => {
+        // Cannot read response body with 'no-cors', assume request was sent successfully
+        return { success: true, message: 'Request sent to Google Script.' };
+    })
+    .catch(error => {
+        console.error('Sheet Data Send Error:', error);
+        return { success: false, message: 'Failed to send request to Google Script.' };
+    });
+}
+
+
+// Initialization
+document.addEventListener('DOMContentLoaded', () => {
+    const storedStudentData = localStorage.getItem('studentData');
+    if (storedStudentData) {
+        studentData = JSON.parse(storedStudentData);
+        document.getElementById('studentName').value = studentData['Student Name'] || '';
+        document.getElementById('fatherName').value = studentData['Father Name'] || '';
+        document.getElementById('email').value = studentData['Email'] || '';
+        document.getElementById('mobile').value = studentData['Mobile'] || '';
+        document.getElementById('city').value = studentData['City'] || '';
+    }
+    const storedCode = localStorage.getItem('studentAccessCode');
+    if (storedCode) {
+        studentAccessCode = storedCode;
+    }
+    
+    showPage('signin-page');
+    
+    if (toggleDevPasswordIcon) toggleDevPasswordIcon.addEventListener('click', () => togglePasswordVisibility('developerPassword', 'toggleDeveloperPassword'));
+    if (toggleQuizCodeIcon) toggleQuizCodeIcon.addEventListener('click', () => togglePasswordVisibility('quizAccessCode', 'toggleQuizAccessCode'));
+});
+
+function showQuizNotification(title, message, type = 'info') {
+    const allowedNotifications = ['Registration Successful', 'Access Granted', 
+                                 'Quiz Completed!', 'Quiz Reset', 'Registration Error', 'Submission Error', 'Registration Warning'];
+    
+    if (!allowedNotifications.includes(title)) {
+        return;
+    }
+    
+    notificationTitleEl.textContent = title;
+    notificationMessageEl.textContent = message;
+    
+    quizNotificationEl.classList.remove('warning', 'error');
+    
+    if (type === 'warning') {
+        quizNotificationEl.classList.add('warning');
+    } else if (type === 'error') {
+        quizNotificationEl.classList.add('error');
+    }
+    
+    quizNotificationEl.classList.add('show');
+    
+    setTimeout(() => {
+        if (quizNotificationEl.classList.contains('show')) {
+            hideQuizNotification();
+        }
+    }, 5000);
+}
+
+function hideQuizNotification() {
+    quizNotificationEl.classList.remove('show');
+}
+
+function showPage(pageId) {
+    const pages = document.querySelectorAll('.page');
+    pages.forEach(page => page.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+    document.querySelectorAll('.error-box, .success-box').forEach(el => el.style.display = 'none');
+}
+
+function togglePasswordVisibility(inputID, iconID) {
+    const passwordInput = document.getElementById(inputID);
+    const toggleIcon = document.getElementById(iconID);
+    
+    if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        toggleIcon.classList.remove('fa-eye-slash');
+        toggleIcon.classList.add('fa-eye');
+    } else {
+        passwordInput.type = 'password';
+        toggleIcon.classList.remove('fa-eye');
+        toggleIcon.classList.add('fa-eye-slash');
+    }
+}
+
+function showQuizAccessForm() {
+    document.getElementById('quiz-access-form').style.display = 'flex';
+    document.getElementById('developer-access-form').style.display = 'none';
+}
+
+function showDeveloperAccessForm() {
+    document.getElementById('developer-access-form').style.display = 'flex';
+    document.getElementById('quiz-access-form').style.display = 'none';
+}
+
+function showRegistrationPage() {
+    showPage('registration-page');
+}
+
+// Registration Handler
+function generateAccessCode(studentName, fatherName) {
+    const studentInitials = studentName.split(' ').map(n => n[0]).join('').toUpperCase();
+    const fatherInitials = fatherName.split(' ').map(n => n[0]).join('').toUpperCase();
+    const uniqueId = Math.random().toString(36).substring(2, 7).toUpperCase();
+
+    return `${ACADEMY_NAME.replace(/\s+/g, '-')}-${studentInitials}${fatherInitials}-${uniqueId}`;
+}
+
+function handleRegistration() {
+    const sName = document.getElementById('studentName').value.trim();
+    const fName = document.getElementById('fatherName').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const mobile = document.getElementById('mobile').value.trim();
+    const city = document.getElementById('city').value.trim();
+    
+    if (!sName || !fName || !email || !mobile || !city) {
+        showQuizNotification('Registration Error', 'Please fill in all the registration details.', 'error');
+        return;
+    }
+    
+    // Generate access code
+    const generatedCode = generateAccessCode(sName, fName);
+    studentAccessCode = generatedCode;
+
+    studentData = {
+        'Student Name': sName,
+        'Father Name': fName,
+        'Email': email,
+        'Mobile': mobile,
+        'City': city
+    };
+
+    // --- NEW: SEND REGISTRATION DATA TO GOOGLE SHEET ---
+    const registrationDataToSend = {
+        type: 'registration',
+        accessCode: generatedCode,
+        studentName: sName,
+        fatherName: fName,
+        email: email,
+        mobile: mobile,
+        city: city
+    };
+    
+    sendDataToSheet(registrationDataToSend)
+        .then(response => {
+            console.log('Sheet Registration Response:', response);
+            showQuizNotification('Registration Successful', `Your code: ${generatedCode}. Data submitted to sheet.`, 'info');
+        })
+        .catch(error => {
+            console.error('Sheet Registration Error:', error);
+            showQuizNotification('Registration Warning', `Registration saved locally, but sheet submission failed.`, 'warning');
+        });
+    // ----------------------------------------------------
+    
+    // Store data locally
+    localStorage.setItem('studentAccessCode', generatedCode);
+    localStorage.setItem('studentData', JSON.stringify(studentData));
+    
+    const registrations = JSON.parse(localStorage.getItem('wcwRegistrations') || '[]');
+    registrations.push({
+        ...studentData,
+        accessCode: generatedCode,
+        timestamp: new Date().toISOString()
+    });
+    localStorage.setItem('wcwRegistrations', JSON.stringify(registrations));
+    
+    
+    // Start the quiz after registration
+    startQuiz('WCW-CHE-001', 'Student', generatedCode);
+}
+
+// Quiz Access Handler
+function checkDeveloperPassword() {
+    devErrorBox.style.display = 'none';
+    if (devPasswordInput.value === DEV_ACCESS_CODE) {
+        showQuizNotification('Access Granted', 'Welcome! You have successfully logged in as a developer.', 'info');
+        startQuiz('WCW-CHE-001', 'Developer', DEV_ACCESS_CODE);
+    } else {
+        devErrorBox.style.display = 'block';
+    }
+}
+
+function accessQuiz(inputCode) {
+    const errorBox = document.getElementById('quiz-error-box');
+    errorBox.style.display = 'none';
+    
+    const storedStudentCode = localStorage.getItem('studentAccessCode');
+    
+    if (inputCode === QUIZ_ACCESS_CODE || inputCode === DEV_ACCESS_CODE || inputCode === storedStudentCode) {
+        showQuizNotification('Access Granted', 'Welcome! You can now start the quiz.', 'info');
+        startQuiz('WCW-CHE-001', 'Student', inputCode);
+    } else {
+        errorBox.style.display = 'block';
+    }
+}
+
+function startQuiz(quizId, userType, code) {
+    currentQuizId = quizId;
+    quizData = quizData_WCW_CHE_001;
+    
+    // Always start fresh - no progress restoration
+    currentQuestion = 0;
+    userAnswers = Array(quizData.length).fill(null);
+    
+    timeLeft = quizData.length * TIME_PER_MCQ;
+    questionTimeLeft = TIME_PER_MCQ;
+    
+    localStorage.setItem('lastAccessCode', code);
+
+    showPage('quiz-page');
+    initQuiz();
+}
+
+// Quiz Logic
+function initQuiz() {
+    quizSubjectEl.textContent = QUIZ_SUBJECT;
+    perMcqTimeEl.textContent = Math.floor(TIME_PER_MCQ / 60);
+    
+    websiteLinkEl.href = WEBSITE_LINK;
+    whatsappContactLinkEl.href = 'https://wa.me/' + WHATSAPP_CONTACT;
+    whatsappCommunityLinkEl.href = WHATSAPP_COMMUNITY;
+    
+    quizTitleEl.textContent = `Test - ID: ${currentQuizId}`;
+    renderQuestionNav();
+    renderQuestion();
+
+    if (totalTimeInterval) clearInterval(totalTimeInterval);
+    if (questionTimeInterval) clearInterval(questionTimeInterval);
+    
+    totalTimeInterval = setInterval(updateTotalTimer, 1000);
+    questionTimeInterval = setInterval(updateQuestionTimer, 1000);
+}
+
+function updateTotalTimer() {
+    if (timeLeft > 0) {
+        timeLeft--;
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        totalTimerEl.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+    } else {
+        clearInterval(totalTimeInterval);
+        submitTest(true);
+    }
+}
+
+function updateQuestionTimer() {
+    if (questionTimeLeft > 0) {
+        questionTimeLeft--;
+        questionTimerEl.textContent = `${questionTimeLeft}`;
+    } else {
+        questionTimeLeft = TIME_PER_MCQ;
+        navigateQuestion('next');
+    }
+}
+
+function renderQuestionNav() {
+    questionNavEl.innerHTML = '';
+    quizData.forEach((_, index) => {
+        const navItem = document.createElement('div');
+        navItem.classList.add('question-nav-item');
+        navItem.textContent = index + 1;
+        navItem.onclick = () => navigateQuestion(index);
+        
+        if (index === currentQuestion) {
+            navItem.classList.add('current');
+        } else if (userAnswers[index] !== null) {
+            navItem.classList.add('solved');
+        } else if (userAnswers.slice(0, index).some(ans => ans !== null) || index < currentQuestion) {
+             navItem.classList.add('visited');
+        }
+        
+        questionNavEl.appendChild(navItem);
+    });
+    updateProgressBar();
+}
+
+function updateProgressBar() {
+    const solvedCount = userAnswers.filter(answer => answer !== null).length;
+    const progress = (solvedCount / quizData.length) * 100;
+    quizProgressEl.style.width = `${progress}%`;
+}
+
+function renderQuestion() {
+    reasoningEl.style.display = 'none';
+    reasoningBtn.classList.add('disabled');
+    const question = quizData[currentQuestion];
+    questionTextEl.textContent = `${currentQuestion + 1}. ${question.question}`;
+    
+    optionsContainerEl.innerHTML = '';
+    question.options.forEach((option, index) => {
+        const optionEl = document.createElement('div');
+        optionEl.classList.add('option');
+        optionEl.textContent = option;
+        
+        const isAnswered = userAnswers[currentQuestion] !== null;
+
+        if (!isAnswered) {
+            optionEl.onclick = () => selectOption(index);
+        } else {
+            if (index === question.correctAnswer) {
+                optionEl.classList.add('correct');
+            } else if (index === userAnswers[currentQuestion]) {
+                optionEl.classList.add('incorrect');
+            }
+        }
+        
+        if (userAnswers[currentQuestion] === index) {
+            optionEl.classList.add('selected');
+        }
+
+        optionsContainerEl.appendChild(optionEl);
+    });
+    
+    questionTimeLeft = TIME_PER_MCQ;
+    questionTimerEl.textContent = `${questionTimeLeft}`;
+    renderQuestionNav();
+    
+    if (userAnswers[currentQuestion] !== null) {
+        reasoningBtn.classList.remove('disabled');
+    }
+}
+
+function selectOption(optionIndex) {
+    const question = quizData[currentQuestion];
+    userAnswers[currentQuestion] = optionIndex;
+    
+    reasoningBtn.classList.remove('disabled');
+    
+    const options = optionsContainerEl.querySelectorAll('.option');
+    options.forEach((option, index) => {
+        option.onclick = null;
+        option.classList.remove('selected', 'correct', 'incorrect');
+        
+        if (index === question.correctAnswer) {
+            option.classList.add('correct');
+        } else if (index === optionIndex) {
+            option.classList.add('incorrect');
+        }
+        
+        if (index === optionIndex) {
+             option.classList.add('selected');
+        }
+    });
+
+    renderQuestionNav();
+    
+    setTimeout(() => {
+        navigateQuestion('next');
+    }, 800);
+}
+
+function navigateQuestion(direction) {
+    const totalQuestions = quizData.length;
+    let nextIndex;
+
+    if (typeof direction === 'number') {
+        nextIndex = direction;
+    } else if (direction === 'next') {
+        nextIndex = (currentQuestion + 1) % totalQuestions;
+    } else if (direction === 'prev') {
+        nextIndex = (currentQuestion - 1 + totalQuestions) % totalQuestions;
+    } else {
+        return;
+    }
+
+    if (nextIndex === currentQuestion) return;
+    
+    currentQuestion = nextIndex;
+    renderQuestion();
+}
+
+function toggleReasoning() {
+    if (reasoningBtn.classList.contains('disabled')) return;
+    
+    const question = quizData[currentQuestion];
+    if (reasoningEl.style.display === 'block') {
+        reasoningEl.style.display = 'none';
+    } else {
+        reasoningTextEl.textContent = question.reasoning;
+        reasoningEl.style.display = 'block';
+    }
+}
+
+function submitTest(isTimeout = false) {
+    if (!isTimeout && !confirm('Are you sure you want to submit the quiz?')) {
+        return;
+    }
+    
+    clearInterval(totalTimeInterval);
+    clearInterval(questionTimeInterval);
+
+    let correct = 0;
+    let incorrect = 0;
+    let unanswered = 0;
+
+    quizData.forEach((question, index) => {
+        if (userAnswers[index] === null) {
+            unanswered++;
+        } else if (userAnswers[index] === question.correctAnswer) {
+            correct++;
+        } else {
+            incorrect++;
+        }
+    });
+
+    const totalQuestions = quizData.length;
+    const totalScore = (correct * MARK_PER_MCQ) - (incorrect * NEGATIVE_MARKING);
+    const totalMarks = totalQuestions * MARK_PER_MCQ;
+
+    correctCountEl.textContent = correct;
+    incorrectCountEl.textContent = incorrect;
+    unansweredCountEl.textContent = unanswered;
+    
+    const performancePercentage = (correct / totalQuestions) * 100;
+    performanceFillEl.style.width = `${performancePercentage}%`;
+
+    const savedStudentData = JSON.parse(localStorage.getItem('studentData') || '{}');
+    const lastAccessCode = localStorage.getItem('lastAccessCode') || 'N/A';
+    
+    let studentInfoHtml = '';
+    for (const [key, value] of Object.entries(savedStudentData)) {
+        studentInfoHtml += `<tr><td>${key}</td><td>${value}</td></tr>`;
+    }
+    studentInfoHtml += `<tr><td>Access Code Used</td><td>${lastAccessCode}</td></tr>`;
+    studentInfoTable.innerHTML = studentInfoHtml;
+
+    quizResultsTable.innerHTML = `
+        <tr><td>Quiz ID</td><td>${currentQuizId}</td></tr>
+        <tr><td>Total Questions</td><td>${totalQuestions}</td></tr>
+        <tr><td>Correct Answers</td><td>${correct}</td></tr>
+        <tr><td>Incorrect Answers</td><td>${incorrect}</td></tr>
+        <tr><td>Unanswered</td><td>${unanswered}</td></tr>
+        <tr><td>Your Score</td><td>${totalScore} / ${totalMarks}</td></tr>
+    `;
+
+    // --- NEW: SEND QUIZ RESULTS TO GOOGLE SHEET ---
+    if (lastAccessCode && lastAccessCode !== 'N/A') {
+        const resultsDataToSend = {
+            type: 'quiz_result',
+            accessCode: lastAccessCode,
+            quizId: currentQuizId,
+            totalQuestions: totalQuestions,
+            correct: correct,
+            incorrect: incorrect,
+            unanswered: unanswered,
+            totalScore: totalScore,
+            totalMarks: totalMarks,
+            studentName: savedStudentData['Student Name'] || 'Unknown' 
+        };
+
+        sendDataToSheet(resultsDataToSend)
+            .then(response => {
+                console.log('Sheet Results Update Response:', response);
+            })
+            .catch(error => {
+                console.error('Sheet Results Update Error:', error);
+                showQuizNotification('Submission Error', 'Failed to send results to the server sheet.', 'error');
+            });
+    }
+    // ----------------------------------------------------
+
+
+    const results = JSON.parse(localStorage.getItem('wcwQuizResults') || '[]');
+    results.push({
+        studentName: savedStudentData['Student Name'] || 'Unknown',
+        accessCode: lastAccessCode,
+        quizId: currentQuizId,
+        totalQuestions: totalQuestions,
+        correct: correct,
+        incorrect: incorrect,
+        unanswered: unanswered,
+        totalScore: totalScore,
+        totalMarks: totalMarks,
+        timestamp: new Date().toISOString()
+    });
+    localStorage.setItem('wcwQuizResults', JSON.stringify(results));
+    
+    showQuizNotification('Quiz Completed!', `Your score: ${totalScore}/${totalMarks}. Check the results page for details.`, 'info');
+    
+    showPage('results-page');
+}
+
+function restartTest() {
+    if (confirm('Are you sure you want to retake the full test? Your current progress will be lost.')) {
+        quizData = quizData_WCW_CHE_001;
+        currentQuestion = 0;
+        userAnswers = Array(quizData.length).fill(null);
+        timeLeft = quizData.length * TIME_PER_MCQ;
+        
+        showPage('quiz-page');
+        initQuiz();
+    }
+}
+
+function retakeIncorrect() {
+    const incorrectIndices = quizData.map((question, index) => {
+        const isIncorrect = userAnswers[index] !== null && 
+                            userAnswers[index] !== question.correctAnswer;
+        return isIncorrect ? index : -1;
+    }).filter(index => index !== -1);
+    
+    if (incorrectIndices.length === 0) {
+        showQuizNotification('No Incorrect Questions', 'You have no incorrect questions to retake!', 'info');
+        return;
+    }
+    
+    quizData = incorrectIndices.map(index => quizData_WCW_CHE_001[index]);
+    currentQuestion = 0;
+    userAnswers = Array(quizData.length).fill(null);
+    timeLeft = quizData.length * TIME_PER_MCQ;
+    
+    showPage('quiz-page');
+    initQuiz();
+}
+
+function viewAllMcqs() {
+    allMcqsList.innerHTML = '';
+    quizData_WCW_CHE_001.forEach((question, index) => {
+        const mcqItem = document.createElement('div');
+        mcqItem.classList.add('all-mcq-item');
+        mcqItem.innerHTML = `
+            <div class="question-text">${index + 1}. ${question.question}</div>
+            <div class="all-mcq-options">
+                ${question.options.map((option, optIndex) => `
+                    <div class="all-mcq-option ${optIndex === question.correctAnswer ? 'correct' : ''}">
+                        ${option}
+                    </div>
+                `).join('')}
+            </div>
+            <div class="all-mcq-reasoning">
+                <strong>Reasoning:</strong> ${question.reasoning}
+            </div>
+        `;
+        allMcqsList.appendChild(mcqItem);
+    });
+    showPage('all-mcqs-page');
+}</script>
